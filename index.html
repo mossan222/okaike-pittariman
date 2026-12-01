@@ -1005,6 +1005,158 @@
       will-change: transform, background-position;
       animation: dopaGoldTextBoom 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards, dopaRainbowBorder 0.7s linear infinite;
     }
+    /* === METHOD A: VIDEO-STYLE PACHINKO SLAM & RIBBON FX === */
+    @keyframes pachiCharSlam {
+      0% { transform: perspective(700px) translateZ(340px) scale(3.3) rotate(var(--tilt, -7deg)); opacity: 0; filter: brightness(3.2) blur(3px); }
+      62% { transform: perspective(700px) translateZ(-12px) scale(0.92) rotate(calc(var(--tilt, -7deg) * -0.25)); opacity: 1; filter: brightness(1.7) blur(0); }
+      100% { transform: perspective(700px) translateZ(0) scale(1.0) rotate(var(--end-tilt, -3deg)); opacity: 1; filter: brightness(1.05); }
+    }
+    @keyframes pachiLensFlareBurst {
+      0% { transform: translate(-50%, -50%) scaleX(0.15) scaleY(2.2); opacity: 0.98; }
+      35% { transform: translate(-50%, -50%) scaleX(1.25) scaleY(1.0); opacity: 0.92; }
+      100% { transform: translate(-50%, -50%) scaleX(1.6) scaleY(0.15); opacity: 0; }
+    }
+    @keyframes pachiFireBlast {
+      0% { transform: translate(-50%, -50%) scale(0.18); opacity: 0.98; }
+      45% { transform: translate(-50%, -50%) scale(1.45); opacity: 0.88; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+    @keyframes pachiRibbonScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes pachiRibbonIn {
+      0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--ang)) scaleX(0.2); }
+      100% { opacity: 0.96; transform: translate(-50%, -50%) rotate(var(--ang)) scaleX(1); }
+    }
+    @keyframes pachiLogoSlam {
+      0% { transform: perspective(800px) scale(2.8) rotate(-11deg); opacity: 0; filter: brightness(3.2) drop-shadow(0 0 40px #fde047); }
+      55% { transform: perspective(800px) scale(0.94) rotate(-3deg); opacity: 1; filter: brightness(1.4) drop-shadow(0 0 32px #f97316); }
+      100% { transform: perspective(800px) scale(1.0) rotate(-4deg); opacity: 1; filter: brightness(1.12) drop-shadow(0 0 26px #fde047) drop-shadow(0 8px 18px rgba(0,0,0,0.9)); }
+    }
+    @keyframes pachiLogoPulse {
+      0%, 100% { transform: perspective(800px) scale(1.0) rotate(-4deg); filter: brightness(1.1) drop-shadow(0 0 22px rgba(250,204,21,0.95)) drop-shadow(0 0 44px rgba(239,68,68,0.85)); }
+      50% { transform: perspective(800px) scale(1.055) rotate(-3deg); filter: brightness(1.26) drop-shadow(0 0 34px rgba(254,240,138,1)) drop-shadow(0 0 60px rgba(244,63,94,0.95)); }
+    }
+    @keyframes pachiHardShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      16% { transform: translate3d(-14px, 9px, 0) rotate(-1.1deg); }
+      33% { transform: translate3d(13px, -8px, 0) rotate(1.1deg); }
+      50% { transform: translate3d(-9px, -6px, 0) rotate(-0.7deg); }
+      68% { transform: translate3d(8px, 5px, 0) rotate(0.6deg); }
+      84% { transform: translate3d(-4px, 2px, 0); }
+    }
+    .pachi-hard-shake {
+      animation: pachiHardShake 0.24s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .pachi-slam-char {
+      font-weight: 900;
+      font-size: clamp(86px, 28vmin, 200px);
+      line-height: 1;
+      color: #fef08a;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 28%, #ef4444 62%, #7f1d1d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 4px #7f1d1d;
+      filter: drop-shadow(0 4px 0 #450a0a) drop-shadow(0 8px 0 #1c0505) drop-shadow(0 0 28px rgba(239,68,68,0.95));
+      will-change: transform, opacity, filter;
+      animation: pachiCharSlam 0.18s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+    }
+    .pachi-slam-slot {
+      display: inline-block;
+      font-weight: 900;
+      font-size: clamp(44px, 13vw, 96px);
+      line-height: 1;
+      padding: 4px 10px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 26%, #ef4444 64%, #7f1d1d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 2.5px #991b1b;
+      filter: drop-shadow(0 4px 0 #450a0a) drop-shadow(0 0 18px rgba(251,191,36,0.95));
+      will-change: transform, opacity;
+      animation: pachiCharSlam 0.18s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+    }
+    .pachi-lens-flare {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120vw;
+      height: clamp(18px, 4.5vmin, 38px);
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(251,146,60,0.85) 22%, #ffffff 50%, rgba(251,146,60,0.85) 78%, rgba(255,255,255,0) 100%);
+      box-shadow: 0 0 36px 12px rgba(251,191,36,0.95), 0 0 70px 22px rgba(239,68,68,0.8);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: pachiLensFlareBurst 0.34s ease-out forwards;
+    }
+    .pachi-fire-blast {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 90vmax;
+      height: 90vmax;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 18%, rgba(249,115,22,0.9) 42%, rgba(220,38,38,0.55) 66%, rgba(0,0,0,0) 82%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: pachiFireBlast 0.62s cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+    }
+    .pachi-ribbon {
+      position: absolute;
+      width: 170vmax;
+      padding: 6px 0;
+      background: linear-gradient(90deg, #7f1d1d 0%, #b45309 18%, #fde047 50%, #b45309 82%, #7f1d1d 100%);
+      border-top: 3px solid #fef08a;
+      border-bottom: 3px solid #fef08a;
+      box-shadow: 0 0 26px rgba(250,204,21,0.85), 0 0 42px rgba(220,38,38,0.75);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 6;
+      animation: pachiRibbonIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .pachi-ribbon-track {
+      display: flex;
+      width: max-content;
+      white-space: nowrap;
+      font-family: 'Share Tech Mono', 'M PLUS Rounded 1c', sans-serif;
+      font-weight: 900;
+      font-size: clamp(13px, 2.6vmin, 22px);
+      letter-spacing: 0.14em;
+      color: #1c0505;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.65);
+      will-change: transform;
+      animation: pachiRibbonScroll 5.2s linear infinite;
+    }
+    .pachi-logo-img {
+      width: clamp(230px, 70vw, 520px);
+      max-height: 36vh;
+      object-fit: contain;
+      pointer-events: none;
+      will-change: transform, filter;
+      animation: pachiLogoSlam 0.34s cubic-bezier(0.12, 0.85, 0.25, 1) forwards, pachiLogoPulse 0.9s 0.34s ease-in-out infinite;
+    }
+    .pachi-777-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.04em;
+      font-family: 'Share Tech Mono', 'M PLUS Rounded 1c', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(92px, 26vw, 188px);
+      line-height: 0.95;
+      padding: 6px 22px;
+      color: #fef08a;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 35%, #f59e0b 65%, #b45309 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: 5px #dc2626;
+      text-shadow: 0 0 0 transparent;
+      filter: drop-shadow(-4px 4px 0 #7f1d1d) drop-shadow(-8px 8px 0 #1c0505) drop-shadow(0 0 28px rgba(250,204,21,0.95));
+      will-change: transform, filter;
+      animation: pachiLogoSlam 0.34s cubic-bezier(0.12, 0.85, 0.25, 1) forwards, pachiLogoPulse 0.9s 0.34s ease-in-out infinite;
+    }
     /* === VERSUS MATCH START INTRO MOTION (VIDEO-INSPIRED SPLIT + SHATTER) === */
     @keyframes vsIntroBoltSlash {
       0% { transform: translate(-50%, -50%) rotate(11deg) scaleY(0); opacity: 0; }
@@ -3783,7 +3935,7 @@
 
   <!-- APP VERSION BADGE (Bottom-Left, Non-Interactive, iPhone Safe-Area Adjusted) -->
   <div id="app-version-badge" class="fixed z-[60] pointer-events-none select-none font-digital text-[10px] sm:text-[11px] font-bold tracking-wider text-slate-300/80 bg-slate-950/55 border border-slate-700/50 rounded-md px-1.5 py-0.5 leading-none" style="z-index: 60; left: calc(env(safe-area-inset-left, 0px) + 18px); bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);">
-    ver.1.99
+    ver.2.00
   </div>
 
   <!-- =========================================================================
@@ -3793,7 +3945,7 @@
     /*************************************************************************
      * 1. 定数・金種データ・2種類ランキング初期データ定義
      *************************************************************************/
-    const APP_VERSION = 'ver.1.99';
+    const APP_VERSION = 'ver.2.00';
     (() => {
       const vb = document.getElementById('app-version-badge');
       if (vb) vb.textContent = APP_VERSION;
@@ -6653,14 +6805,14 @@
         }
 
         // =====================================================================
-        // [0.48s 〜 2.40s] 完全無音（暗転の長いタメ！）
+        // [0.48s 〜 1.45s] 完全無音（暗転のタメ！）→ [1.45s〜2.50s] 1文字スラム連打SEが別鳴動
         // =====================================================================
 
         // =====================================================================
-        // [2.40s 〜 2.55s] 出現直前の極短吸い込み「シュッ…！」
+        // [2.52s 〜 2.68s] 完成ロゴ爆発直前の極短吸い込み「シュッ…！」
         // =====================================================================
         {
-          const rStart = now + 2.40;
+          const rStart = now + 2.52;
           const rDur = 0.15;
           const rBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * rDur), ctx.sampleRate);
           const rData = rBuf.getChannelData(0);
@@ -6684,10 +6836,10 @@
         }
 
         // =====================================================================
-        // [2.55s 〜 4.95s] 七色『7・7・7』出現!! 超絶「ギュイーーーーーン!!」＆大爆発確定音
+        // [2.68s 〜 4.98s] 777完成ロゴ爆発!! 超絶「ギュイーーーーーン!!」＆大当たり確定音
         // =====================================================================
         {
-          const t0 = now + 2.55;
+          const t0 = now + 2.68;
           const distCurve = this.createDistortionCurve(55);
 
           // 1) 爆音重低音インパクト「ドォォォォン!!」
@@ -6825,6 +6977,65 @@
         } catch (err) {
           console.warn('playPachinkoBlackoutFreezeSE fallback:', err);
         }
+      }
+
+      // 1文字叩きつけ時の重低音スラム衝撃音「ドォンッ！」
+      playPachinkoSlamSE(stepIndex = 0) {
+        if (!this.seEnabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const ctx = this.ctx;
+          const now = ctx.currentTime;
+          const pitchBoost = 1 + stepIndex * 0.11;
+
+          // 重低音インパクト
+          const sub = ctx.createOscillator();
+          const subG = ctx.createGain();
+          sub.type = 'sawtooth';
+          sub.frequency.setValueAtTime(195 * pitchBoost, now);
+          sub.frequency.exponentialRampToValueAtTime(34, now + 0.24);
+          subG.gain.setValueAtTime(0.42, now);
+          subG.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          sub.connect(subG);
+          subG.connect(ctx.destination);
+          sub.start(now);
+          sub.stop(now + 0.28);
+
+          // 金属打撃アタック（ガツン！）
+          const dur = 0.09;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.0);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1400 * pitchBoost, now);
+          bp.Q.value = 1.2;
+          const nG = ctx.createGain();
+          nG.gain.setValueAtTime(0.36, now);
+          nG.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(bp);
+          bp.connect(nG);
+          nG.connect(ctx.destination);
+          src.start(now);
+
+          // 鋭い高音アクセント（シャキン！）
+          const accent = ctx.createOscillator();
+          const aG = ctx.createGain();
+          accent.type = 'triangle';
+          accent.frequency.setValueAtTime(880 * pitchBoost, now);
+          accent.frequency.exponentialRampToValueAtTime(1760 * pitchBoost, now + 0.08);
+          aG.gain.setValueAtTime(0.16, now);
+          aG.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          accent.connect(aG);
+          aG.connect(ctx.destination);
+          accent.start(now);
+          accent.stop(now + 0.15);
+        } catch (err) {}
       }
 
       // パチンコ確定音「キュイ・キュイ・キュイ・キュイーン！！」
@@ -20044,11 +20255,31 @@
         return this.blackoutMode !== null && (this.blackoutEndAt || 0) > Date.now();
       }
 
+      preloadPachimojiImage() {
+        const candidates = ['./assets/img/pachimoji.png', './pachimoji.png'];
+        const tryIdx = (idx) => {
+          if (idx >= candidates.length) return;
+          const img = new Image();
+          img.onload = () => {
+            if (!this.pachimojiImgSrc) {
+              this.pachimojiImgSrc = candidates[idx];
+            }
+          };
+          img.onerror = () => tryIdx(idx + 1);
+          img.src = candidates[idx];
+        };
+        tryIdx(0);
+      }
+
       clearBlackoutFreeze() {
         if (Array.isArray(this.blackoutTimers)) {
           this.blackoutTimers.forEach((t) => clearTimeout(t));
         }
         this.blackoutTimers = [];
+        if (this.blackoutCanvasRaf) {
+          cancelAnimationFrame(this.blackoutCanvasRaf);
+          this.blackoutCanvasRaf = null;
+        }
         this.blackoutFreezeTimeLeft = 0;
         this.blackoutEndAt = 0;
         this.blackoutMode = null;
@@ -20057,7 +20288,7 @@
         const selfOv = document.getElementById('dopa-blackout-overlay');
         if (selfOv) {
           selfOv.classList.add('hidden');
-          selfOv.classList.remove('flex', 'dopa-bo-strobe', 'dopa-bo-fever-shake');
+          selfOv.classList.remove('flex', 'dopa-bo-strobe', 'dopa-bo-fever-shake', 'pachi-hard-shake');
           selfOv.innerHTML = '';
         }
         const oppOv = document.getElementById('vs-opponent-blackout-overlay');
@@ -20131,12 +20362,12 @@
         const ov = document.getElementById('dopa-blackout-overlay');
         if (!ov) return;
 
-        // 暗転の間、BGM（シンセ・MP3両方）を完全ミュートしてピチュン後の静寂を極限まで際立たせる
+        // 暗転の間、BGM（シンセ・MP3両方）を完全ミュートしてピチュン後の静寂を際立たせる
         if (sound && typeof sound.setBlackoutMute === 'function') {
           sound.setBlackoutMute(true);
         }
 
-        // 5秒フルパチンコ確定フリーズサウンド（プチュン→長い無音暗転→七色777大爆発）
+        // 5秒フルパチンコ確定フリーズサウンド（プチュン→無音暗転→2.68sに大当たり確定音）
         sound.playPachinkoBlackoutFreezeSE();
         this.vibrate(140);
 
@@ -20147,99 +20378,214 @@
           this.blackoutTimers.push(id);
         };
 
-        // [0.00s〜0.44s] 動画のような青白い光学フレアが一瞬閃いて中央へ収束→そのまま長い完全暗転（テキストなし！）
+        // [0.00s〜0.44s] プチュン！青白い光学フレアが中央1点に収束して完全暗転
         ov.className = 'fixed inset-0 z-[88] flex items-center justify-center overflow-hidden bg-black pointer-events-auto select-none';
         ov.innerHTML = `
-          <div class="dopa-bo-puchun-flash"></div>
-          <div class="dopa-bo-puchun-line"></div>
-          <div class="dopa-bo-puchun-diag"></div>
-          <div class="dopa-bo-puchun-core"></div>
-          <div id="dopa-bo-stage" class="relative w-full h-full flex flex-col items-center justify-center px-4 text-center"></div>
+          <canvas id="dopa-bo-spark-canvas" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 4;"></canvas>
+          <div class="dopa-bo-puchun-flash" style="z-index: 8;"></div>
+          <div class="dopa-bo-puchun-line" style="z-index: 8;"></div>
+          <div class="dopa-bo-puchun-diag" style="z-index: 8;"></div>
+          <div class="dopa-bo-puchun-core" style="z-index: 8;"></div>
+          <div id="dopa-bo-stage" class="relative w-full h-full flex flex-col items-center justify-center px-4 text-center" style="z-index: 10;"></div>
         `;
 
-        // [0.45s〜2.55s] 完全な漆黒・無音の長い暗転の間（約2.1秒）
+        // 軽量Canvas 2D 火花パーティクルエンジン（スラム＆爆炎に合わせて放射・上昇）
+        const sparkCanvas = document.getElementById('dopa-bo-spark-canvas');
+        const sparkCtx = sparkCanvas ? sparkCanvas.getContext('2d') : null;
+        const sparks = [];
+        let continuousFire = false;
+        const isLite = Boolean(this.liteMode);
+        const isSmall = window.innerWidth < 640;
 
-        // [2.55s] 揃った状態の『7・7・7』が七色にギラギラ輝いて一発炸裂!!
+        if (sparkCanvas && sparkCtx) {
+          const dpr = Math.min(isLite ? 1 : 1.5, window.devicePixelRatio || 1);
+          sparkCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+          sparkCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+          sparkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        const spawnSparks = (count, speedMin, speedMax, fromBottom = false) => {
+          if (!sparkCtx) return;
+          const mult = isLite ? 0.45 : (isSmall ? 0.65 : 1.0);
+          const n = Math.max(6, Math.round(count * mult));
+          const cx = window.innerWidth * 0.5;
+          const cy = window.innerHeight * 0.5;
+          const palette = ['#ffffff', '#fef08a', '#fbbf24', '#fb923c', '#ef4444'];
+          for (let i = 0; i < n; i++) {
+            const ang = fromBottom
+              ? (-Math.PI * 0.5 + (Math.random() - 0.5) * 0.9)
+              : (Math.random() * Math.PI * 2);
+            const spd = speedMin + Math.random() * (speedMax - speedMin);
+            sparks.push({
+              x: fromBottom ? (Math.random() * window.innerWidth) : (cx + (Math.random() - 0.5) * 40),
+              y: fromBottom ? (window.innerHeight + 10) : (cy + (Math.random() - 0.5) * 40),
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              size: 1.5 + Math.random() * 2.8,
+              life: 0.45 + Math.random() * 0.65,
+              maxLife: 1.0,
+              color: palette[Math.floor(Math.random() * palette.length)]
+            });
+            sparks[sparks.length - 1].maxLife = sparks[sparks.length - 1].life;
+          }
+        };
+
+        let lastSparkTs = performance.now();
+        const tickSparks = (nowTs) => {
+          if (this.blackoutMode !== 'self') {
+            this.blackoutCanvasRaf = null;
+            return;
+          }
+          const dt = Math.min(0.05, Math.max(0.008, (nowTs - lastSparkTs) / 1000));
+          lastSparkTs = nowTs;
+          if (sparkCtx) {
+            sparkCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            if (continuousFire && sparks.length < (isLite ? 45 : 110)) {
+              spawnSparks(isLite ? 2 : 5, 220, 560, true);
+            }
+            sparkCtx.globalCompositeOperation = 'lighter';
+            for (let i = sparks.length - 1; i >= 0; i--) {
+              const s = sparks[i];
+              s.life -= dt;
+              if (s.life <= 0) {
+                sparks.splice(i, 1);
+                continue;
+              }
+              s.x += s.vx * dt;
+              s.y += s.vy * dt;
+              s.vx *= 0.97;
+              s.vy = s.vy * 0.97 + 160 * dt;
+              const alpha = Math.max(0, Math.min(1, s.life / s.maxLife));
+              sparkCtx.strokeStyle = s.color;
+              sparkCtx.globalAlpha = alpha;
+              sparkCtx.lineWidth = s.size;
+              sparkCtx.beginPath();
+              sparkCtx.moveTo(s.x, s.y);
+              sparkCtx.lineTo(s.x - s.vx * 0.032, s.y - s.vy * 0.032);
+              sparkCtx.stroke();
+            }
+            sparkCtx.globalAlpha = 1;
+            sparkCtx.globalCompositeOperation = 'source-over';
+          }
+          this.blackoutCanvasRaf = requestAnimationFrame(tickSparks);
+        };
+        this.blackoutCanvasRaf = requestAnimationFrame(tickSparks);
+
+        const triggerHardShake = () => {
+          ov.classList.remove('pachi-hard-shake', 'dopa-bo-fever-shake');
+          void ov.offsetWidth;
+          ov.classList.add('pachi-hard-shake');
+        };
+
+        // [1.45s 〜 2.35s] 動画風：1文字ずつの超ド迫力スラム連打（「神」→「域」→「突」→「入」）
+        const slamChars = [
+          { ch: '神', t: 1450, tilt: '-9deg', endTilt: '-4deg' },
+          { ch: '域', t: 1750, tilt: '8deg',  endTilt: '3deg' },
+          { ch: '突', t: 2050, tilt: '-7deg', endTilt: '-3deg' },
+          { ch: '入', t: 2350, tilt: '9deg',  endTilt: '2deg' }
+        ];
+
+        slamChars.forEach((item, idx) => {
+          sched(() => {
+            const stage = document.getElementById('dopa-bo-stage');
+            if (!stage) return;
+            sound.playPachinkoSlamSE(idx);
+            triggerHardShake();
+            this.vibrate(75);
+            spawnSparks(34, 280, 880, false);
+
+            const builtHtml = slamChars.slice(0, idx + 1).map((c, j) => {
+              const isNew = (j === idx);
+              return `<span class="pachi-slam-slot" style="--tilt:${c.tilt}; --end-tilt:${c.endTilt}; ${isNew ? '' : 'animation:none; transform:rotate(' + c.endTilt + ');'}">${c.ch}</span>`;
+            }).join('');
+
+            stage.innerHTML = `
+              <div class="pachi-lens-flare"></div>
+              <div class="relative z-10 flex flex-col items-center justify-center">
+                <div class="pachi-slam-char" style="--tilt:${item.tilt}; --end-tilt:${item.endTilt};">${item.ch}</div>
+                <div class="mt-2 flex items-center justify-center gap-1 sm:gap-2">${builtHtml}</div>
+              </div>
+            `;
+          }, item.t);
+        });
+
+        // [2.68s] 中央爆炎フラッシュ ➔ pachimoji.png（777立体ロゴ）＆斜め警戒帯（EMERGENCY風リボン）爆発!!
         sched(() => {
           if (sound && typeof sound.setBlackoutMute === 'function') {
             sound.setBlackoutMute(false);
           }
           ov.classList.add('dopa-bo-strobe');
-          ov.classList.remove('dopa-bo-fever-shake');
+          ov.classList.remove('pachi-hard-shake', 'dopa-bo-fever-shake');
           void ov.offsetWidth;
           ov.classList.add('dopa-bo-fever-shake');
           this.vibrate([120, 40, 120, 40, 220]);
 
+          continuousFire = true;
+          spawnSparks(68, 340, 1100, false);
+
           const stage = document.getElementById('dopa-bo-stage');
           if (!stage) return;
 
+          const ribbonText = '⚡ GOD ZONE // SCORE ×2.5 // PREMIUM FEVER // 脳汁MAX // EMERGENCY // '.repeat(4);
+          const logoHtml = this.pachimojiImgSrc
+            ? `<img src="${this.pachimojiImgSrc}" alt="777" class="pachi-logo-img" />`
+            : `<div class="pachi-777-fallback">777</div>`;
+
           stage.innerHTML = `
             <div class="dopa-bo-sunburst"></div>
-            <div class="dopa-rainbow-flash"></div>
+            <div class="pachi-fire-blast"></div>
+            <div class="pachi-lens-flare"></div>
             <div class="dopa-bo-shockring" style="border-color:#fde047; box-shadow:0 0 55px #fde047;"></div>
-            <div class="dopa-bo-shockring" style="border-color:#f472b6; animation-delay:0.12s; box-shadow:0 0 55px #ec4899;"></div>
+            <div class="dopa-bo-shockring" style="border-color:#ef4444; animation-delay:0.12s; box-shadow:0 0 55px #ef4444;"></div>
             <div class="dopa-bo-shockring" style="border-color:#38bdf8; animation-delay:0.24s; box-shadow:0 0 55px #06b6d4;"></div>
             <div class="dopa-bo-laser" style="--ang: -28deg;"></div>
             <div class="dopa-bo-laser" style="--ang: 28deg; animation-delay:0.06s;"></div>
-            <div class="dopa-bo-laser" style="--ang: 0deg; animation-delay:0.12s;"></div>
+
+            <!-- 斜め警戒帯（動画のEMERGENCY帯風・上下2本無限スクロール） -->
+            <div class="pachi-ribbon" style="left:50%; top:14%; --ang:-12deg;">
+              <div class="pachi-ribbon-track"><span>${ribbonText}</span><span>${ribbonText}</span></div>
+            </div>
+            <div class="pachi-ribbon" style="left:50%; top:86%; --ang:-12deg;">
+              <div class="pachi-ribbon-track" style="animation-direction:reverse;"><span>${ribbonText}</span><span>${ribbonText}</span></div>
+            </div>
 
             <div class="relative z-10 flex flex-col items-center justify-center px-3">
-              <div class="px-4 py-1 rounded-full border-2 border-white bg-gradient-to-r from-pink-600 via-amber-400 to-cyan-500 text-slate-950 font-black text-xs sm:text-base tracking-widest shadow-2xl mb-4 animate-pulse">
+              <div class="px-4 py-1 rounded-full border-2 border-yellow-200 bg-gradient-to-r from-red-700 via-amber-500 to-red-700 text-white font-black text-xs sm:text-base tracking-widest shadow-[0_0_24px_rgba(250,204,21,0.9)] mb-2 animate-pulse">
                 ★ PREMIUM BLACKOUT FREEZE // 大当たり確定 ★
               </div>
 
-              <div class="dopa-bo-777-wrap mb-4">
-                <div class="dopa-bo-777-digit">7</div>
-                <div class="dopa-bo-777-digit" style="animation-delay: -0.25s, -0.32s;">7</div>
-                <div class="dopa-bo-777-digit" style="animation-delay: -0.50s, -0.64s;">7</div>
+              <div class="my-1 flex items-center justify-center">
+                ${logoHtml}
               </div>
 
-              <div class="dopa-bo-gold-title text-4xl sm:text-7xl font-black tracking-tight leading-none mb-2">
-                🌈 神域ZONE 突入!! 🌈
+              <div class="dopa-bo-gold-title text-4xl sm:text-7xl font-black tracking-tight leading-none mb-2" style="transform: rotate(-3deg);">
+                🔥 神域ZONE 突入!! 🔥
               </div>
               <div class="px-5 py-1.5 rounded-2xl bg-slate-950/90 border-2 border-amber-300 text-amber-200 font-black text-sm sm:text-2xl shadow-[0_0_30px_rgba(250,204,21,0.9)]">
                 ⚡ SCORE ×2.5 ＆ 脳汁MAX フィーバー!! ⚡
               </div>
             </div>
           `;
+        }, 2680);
 
-          // 爆発パーティクル＆文字をぶちまける（スマホ負荷に配慮しつつド派手に！）
-          const icons = ['7', '神', '確', '⚡', '🌈', '💰', '★', '💎', '🔥', '脳汁'];
-          const colors = ['#ff0080', '#ff8c00', '#fde047', '#4ade80', '#38bdf8', '#e879f9', '#ffffff'];
-          const isSmallScreen = window.innerWidth < 640;
-          const particleCount = isSmallScreen ? 22 : 40;
-          for (let i = 0; i < particleCount; i++) {
-            const p = document.createElement('div');
-            p.className = 'dopa-bo-particle';
-            const ang = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.2;
-            const dist = 26 + Math.random() * 54;
-            const tx = Math.cos(ang) * dist;
-            const ty = Math.sin(ang) * dist;
-            p.style.setProperty('--tx', `${tx.toFixed(1)}vw`);
-            p.style.setProperty('--ty', `${ty.toFixed(1)}vh`);
-            p.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 540)}deg`);
-            p.style.setProperty('--dur', `${(1.1 + Math.random() * 0.9).toFixed(2)}s`);
-            p.style.fontSize = `${18 + Math.floor(Math.random() * 20)}px`;
-            p.style.color = colors[i % colors.length];
-            p.textContent = icons[i % icons.length];
-            stage.appendChild(p);
-          }
-        }, 2550);
-
-        // [3.70s] 追加の虹色衝撃波＆追いフラッシュ
+        // [3.85s] 追いフラッシュ＆追加衝撃波＋火花バースト
         sched(() => {
           const stage = document.getElementById('dopa-bo-stage');
           if (!stage) return;
+          spawnSparks(45, 320, 950, false);
           const f = document.createElement('div');
-          f.className = 'dopa-rainbow-flash';
+          f.className = 'pachi-fire-blast';
           stage.appendChild(f);
+          const lf = document.createElement('div');
+          lf.className = 'pachi-lens-flare';
+          stage.appendChild(lf);
           const r = document.createElement('div');
           r.className = 'dopa-bo-shockring';
           r.style.borderColor = '#ffffff';
           r.style.boxShadow = '0 0 60px #fde047';
           stage.appendChild(r);
           this.vibrate([80, 30, 140]);
-        }, 3700);
+        }, 3850);
       }
 
       renderMistakeReviewList(target = 'normal') {
